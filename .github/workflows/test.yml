@@ -8,3 +8,17 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           tags: anarkiwi/headlessvice:latest
+  pysayme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pandas pyarrow 'pysayme>=0.15'
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: pysayme-${{ runner.os }}-
+      - run: pysayme check --behaviour

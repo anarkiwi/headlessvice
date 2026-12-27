@@ -1,0 +1,5 @@
+[tool.pysayme]
+roots = ["."]
+dists = ["pandas", "pyarrow"]
+strict-roots = true
+strict-reasons = true
