@@ -22,3 +22,12 @@ jobs:
           key: pysayme-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
           restore-keys: pysayme-${{ runner.os }}-
       - run: pysayme check --behaviour
+  ci:
+    if: always()
+    needs: [test, pysayme]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
