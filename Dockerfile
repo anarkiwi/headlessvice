@@ -15,7 +15,7 @@
 # find /scratch/hvsc -name \*sid -print |parallel --jobs 8 --progress docker run --rm -v /scratch/hvsc:/scratch/hvsc -t anarkiwi/headlessvice /usr/local/bin/vsiddump.py --songlengths=/scratch/hvsc/C64Music/DOCUMENTS/Songlengths.md5 --sid
 
 # Updated by .github/workflows/upstream-bump.yml.
-ARG ASID_VICE_REF=7199e47a80454151af8859ec5b8051d5229ad1d5
+ARG ASID_VICE_REF=cc222c4efddecaaa4ca8bfc11155fa15fd5338c8
 
 FROM ubuntu:26.04 AS builder
 
