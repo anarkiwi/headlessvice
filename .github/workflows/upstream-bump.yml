@@ -26,20 +26,13 @@ jobs:
             echo "Unexpected asid-vice release tag: $tag" >&2
             exit 1
           fi
-          ref=$(gh api "$repo/commits/refs/tags/$tag" -q .sha)
-          if [[ ! $ref =~ ^[0-9a-f]{40}$ ]]; then
-            echo "Cannot resolve asid-vice $tag" >&2
-            exit 1
-          fi
           current=$(sed -n 's/^ARG ASID_VICE_REF=//p' Dockerfile)
-          echo "asid-vice: ${current} -> ${ref}"
+          echo "asid-vice: ${current} -> ${tag}"
           {
             echo "tag=$tag"
-            echo "ref=${ref}"
-            echo "short=$(echo "${ref}" | cut -c1-8)"
-            echo "changed=$([ "${ref}" = "${current}" ] && echo false || echo true)"
+            echo "changed=$([ "${tag}" = "${current}" ] && echo false || echo true)"
           } >> "${GITHUB_OUTPUT}"
-          sed -i "s|^ARG ASID_VICE_REF=.*|ARG ASID_VICE_REF=${ref}|" Dockerfile
+          sed -i "s|^ARG ASID_VICE_REF=.*|ARG ASID_VICE_REF=${tag}|" Dockerfile
 
       # PRs opened with GITHUB_TOKEN do not start workflow runs, so the new pin
       # is built here instead of on the pull request.
@@ -67,12 +60,11 @@ jobs:
         if: steps.up.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
-          branch: asid-vice-${{ steps.up.outputs.short }}
+          branch: upstream-asid-vice
           commit-message: "asid-vice ${{ steps.up.outputs.tag }}"
           title: "asid-vice ${{ steps.up.outputs.tag }}"
           body: |
-            Pin asid-vice [${{ steps.up.outputs.tag }}](https://github.com/anarkiwi/asid-vice/releases/tag/${{ steps.up.outputs.tag }}) at
-            [${{ steps.up.outputs.short }}](https://github.com/anarkiwi/asid-vice/commit/${{ steps.up.outputs.ref }}).
+            Pin asid-vice [${{ steps.up.outputs.tag }}](https://github.com/anarkiwi/asid-vice/releases/tag/${{ steps.up.outputs.tag }}).
 
             Built and tested in
             [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }});
