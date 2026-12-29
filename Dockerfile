@@ -15,7 +15,7 @@
 # find /scratch/hvsc -name \*sid -print |parallel --jobs 8 --progress docker run --rm -v /scratch/hvsc:/scratch/hvsc -t anarkiwi/headlessvice /usr/local/bin/vsiddump.py --songlengths=/scratch/hvsc/C64Music/DOCUMENTS/Songlengths.md5 --sid
 
 # Updated by .github/workflows/upstream-bump.yml.
-ARG ASID_VICE_REF=7199e47a80454151af8859ec5b8051d5229ad1d5
+ARG ASID_VICE_REF=v3.11.0.0
 
 FROM ubuntu:26.04 AS builder
 
@@ -26,7 +26,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /vice/asid-vice
 ARG ASID_VICE_REF
 RUN git init && \
-    git fetch --depth=1 https://github.com/anarkiwi/asid-vice.git "${ASID_VICE_REF}" && \
+    git fetch --depth=1 https://github.com/anarkiwi/asid-vice.git "refs/tags/${ASID_VICE_REF}" && \
     git checkout --detach FETCH_HEAD && \
     git submodule update --init --recursive --depth=1 && \
     tools/prepare-vice.sh
