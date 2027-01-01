@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install pandas pyarrow 'pysayme>=0.15'
+      - run: pip install pandas pyarrow 'retrochipmap>=0.1.0' 'pysayme>=0.15'
       - uses: actions/cache@v6
         with:
           path: ~/.cache/pysayme

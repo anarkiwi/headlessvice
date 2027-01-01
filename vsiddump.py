@@ -7,6 +7,7 @@ import multiprocessing
 import subprocess
 import tempfile
 import pandas as pd
+from retrochipmap import c64
 
 MAX_REG = 24
 PDTYPE = pd.UInt32Dtype()
@@ -186,9 +187,7 @@ def main():
     if songlengths is None:
         raise ValueError("no songlengths for %s" % args.sid)
 
-    sid_phi = 985248
-    if args.ntsc:
-        sid_phi = 1022727
+    sid_phi = (c64.NTSC if args.ntsc else c64.PAL).clock_hz
 
     songlengths = songlengths.strip().split("=")[1].split(" ")
     if not songlengths:
